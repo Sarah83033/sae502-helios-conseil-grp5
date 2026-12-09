@@ -1,59 +1,40 @@
 # SAÉ 5.02 : Réseau Helios Conseil as code (groupe 5)
 
-Réseau de l'entreprise fictive Helios Conseil (siège, agence, DMZ, opérateur) émulé sous GNS3,
-généré et déployé entièrement par le code : YAML + Jinja2 + Ansible, piloté par un outil Python.
 
-## Équipe
 
-| Membre | Pseudo GitHub | Rôle principal |
-|---|---|---|
-| Sarah | @pseudo1 | à compléter |
-| Prénom 2 | @pseudo2 | à compléter |
-| Prénom 3 | @pseudo3 | à compléter |
+# SAE 5.02 - Helios Conseil - Groupe 5
 
-Enseignant invité : Moraddev.
+Projet de BUT R&T 3e année. On doit monter le réseau de l'entreprise Helios Conseil
+(un siège, une agence, une DMZ et un accès Internet) dans GNS3, et tout configurer
+automatiquement avec Ansible et un outil en Python. Aucune config n'est faite à la main.
 
-## Arborescence
+## Groupe
 
-| Dossier | Contenu |
-|---|---|
-| `gns3/` | Projet / topologie GNS3 |
-| `inventory/` | Inventaire Ansible et variables (YAML) |
-| `templates/` | Templates Jinja2 des configurations |
-| `playbooks/` | Playbooks Ansible (déployer, valider, sauvegarder) |
-| `src/` | Outil Python |
-| `tests/` | Tests pytest |
-| `docs/` | Schéma d'architecture, guides |
+- Philippe Nuansawad (pseudo GitHub : Dam934)
+- Ilyes Ait Mebarek (pseudo GitHub : mentaGF)
+- Sarah Mouhoub (pseudo GitHub : Sarah83033)
+
+## Contenu du dépôt
+
+- gns3 : la topologie
+- inventory : les équipements et les variables
+- templates : les modèles de config
+- playbooks : les playbooks Ansible
+- src : l'outil Python
+- tests : les tests
+- docs : schéma et documentation
 
 ## Installation
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-cp inventory/group_vars/all/vault.example.yml inventory/group_vars/all/vault.yml
-ansible-vault encrypt inventory/group_vars/all/vault.yml
-```
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
 
-## Architecture et plan d'adressage
+Les mots de passe ne sont pas dans le dépôt. Il faut copier
+inventory/group_vars/all/vault.example.yml en vault.yml, mettre les vrais
+mots de passe, puis le chiffrer avec ansible-vault.
 
-À compléter (schéma dans `docs/`, tableau VLAN / IP).
+## À venir
 
-## Commandes de l'outil
-
-À compléter : générer, déployer, valider, sauvegarder.
-
-## Redéploiement depuis zéro
-
-À compléter.
-
-## Images utilisées
-
-| Image | Version | Source | Licence |
-|---|---|---|---|
-| à compléter | | | |
-
-## Répartition du travail
-
-À compléter (lien avec les cartes Trello).
+On complétera au fur et à mesure : plan d'adressage, utilisation de l'outil,
+redéploiement, images utilisées et répartition du travail.
