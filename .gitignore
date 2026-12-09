@@ -1,12 +1,35 @@
+# Environnement Python
 venv/
+.venv/
 __pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets (jamais dans Git)
 .env
 *.vault
+.vault_pass
+.vault_pass.txt
+inventory/group_vars/all/vault.yml
+
+# Fichiers produits par l'outil
+generated/
+backups/
+*.log
+*.retry
+
+# Images d'équipements (trop lourdes, sous licence)
 *.qcow2
 *.vmdk
 *.ova
 *.img
-venv/
-__pycache__/
-*.pyc
-venv/
+*.iso
+
+# GNS3 : fichiers temporaires
+gns3/**/project-files/
+*.gns3.backup
+
+# Éditeurs / système
+.vscode/
+.idea/
+.DS_Store

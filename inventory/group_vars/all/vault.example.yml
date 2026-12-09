@@ -1,0 +1,3 @@
+vault_admin_user: "admin"
+vault_admin_password: "CHANGER_MOI"
+vault_enable_secret: "CHANGER_MOI"
