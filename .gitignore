@@ -6,3 +6,7 @@ __pycache__/
 *.vmdk
 *.ova
 *.img
+venv/
+__pycache__/
+*.pyc
+venv/
