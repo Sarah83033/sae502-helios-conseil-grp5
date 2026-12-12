@@ -1,0 +1,8 @@
+- name: Deployer la config des routeurs
+  hosts: routeurs
+  gather_facts: false
+  tasks:
+    - name: Envoyer la config generee
+      vyos.vyos.vyos_config:
+        src: "../generated/{{ inventory_hostname }}.conf"
+        save: true
