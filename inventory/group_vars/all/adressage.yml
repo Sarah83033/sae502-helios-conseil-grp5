@@ -1,0 +1,88 @@
+# plan d'adressage groupe 5
+
+zones:
+  DIRECTION: {site: siege,  vlan: 10, reseau: 192.168.10.0/24, passerelle: 192.168.10.1, dhcp: [192.168.10.100, 192.168.10.199]}
+  COMPTA:    {site: siege,  vlan: 20, reseau: 192.168.20.0/24, passerelle: 192.168.20.1, dhcp: [192.168.20.100, 192.168.20.199]}
+  TECHNIQUE: {site: siege,  vlan: 30, reseau: 192.168.30.0/24, passerelle: 192.168.30.1, dhcp: [192.168.30.100, 192.168.30.199]}
+  SERVEURS:  {site: siege,  vlan: 40, reseau: 192.168.40.0/24, passerelle: 192.168.40.1}
+  ADMIN:     {site: siege,  vlan: 50, reseau: 192.168.50.0/24, passerelle: 192.168.50.1}
+  DMZ:       {site: siege,  reseau: 192.168.70.0/24, passerelle: 192.168.70.1}
+  AGENCE:    {site: agence, vlan: 60, reseau: 192.168.60.0/24, passerelle: 192.168.60.1, dhcp: [192.168.60.100, 192.168.60.199]}
+
+routeurs:
+  R-SIEGE:
+    gestion: 192.168.50.1
+    interfaces:
+      eth0: 10.0.0.2/30       # vers R-OPERATEUR
+      eth1: trunk             # vers SW-SIEGE VLAN 10 a 50
+      eth2: 192.168.70.1/24   # DMZ
+      eth3: 10.0.0.5/30       # vers R-AGENCE
+    vlans: [10, 20, 30, 40, 50]
+    routes:
+      - {destination: 0.0.0.0/0, via: 10.0.0.1}
+      - {destination: 192.168.60.0/24, via: 10.0.0.6}
+    dhcp: [DIRECTION, COMPTA, TECHNIQUE]
+    nat_sortie: {sources: 192.168.0.0/16, interface: eth0}
+    nat_entree: {port: 80, vers: 192.168.70.10}
+
+  R-AGENCE:
+    gestion: 192.168.60.1
+    interfaces:
+      eth0: 10.0.0.6/30       # vers R-SIEGE
+      eth1: 192.168.60.1/24   # vers SW-AGENCE
+    routes:
+      - {destination: 0.0.0.0/0, via: 10.0.0.5}
+    dhcp: [AGENCE]
+
+  R-OPERATEUR:                # Internet simule
+    gestion: 10.0.0.1
+    interfaces:
+      eth0: 10.0.0.1/30
+
+switchs:
+  SW-SIEGE:
+    gestion: 192.168.50.2/24
+    ports:
+      eth0: {trunk: [10, 20, 30, 40, 50]}   # R-SIEGE
+      eth1: {vlan: 10}   # PC-D1
+      eth2: {vlan: 20}   # PC-C1
+      eth3: {vlan: 30}   # PC-T1
+      eth4: {vlan: 40}   # SRV-FICHIERS
+      eth5: {vlan: 50}   # PC-ADMIN
+      eth6: {vlan: 50}   # hote Ansible
+  SW-AGENCE:
+    gestion: 192.168.60.2/24
+    ports:
+      eth0: {vlan: 60}   # R-AGENCE
+      eth1: {vlan: 60}   # PC-A1
+      eth2: {vlan: 60}   # PC-A2
+
+ip_fixes:
+  SRV-WEB: 192.168.70.10
+  SRV-FICHIERS: 192.168.40.10
+  PC-ADMIN: 192.168.50.10
+  HOTE-ANSIBLE: 192.168.50.100
+
+# SSH seulement depuis le VLAN 50
+ssh_autorise_depuis: 192.168.50.0/24
+
+# filtrage (tout le reste est refuse)
+filtrage:
+  - {de: [DIRECTION, COMPTA, TECHNIQUE, AGENCE], vers: SERVEURS, ports: [tcp/445, icmp]}
+  - {de: [DIRECTION, COMPTA, TECHNIQUE, AGENCE], vers: DMZ, ports: [tcp/80]}
+  - {de: [DIRECTION, COMPTA, TECHNIQUE, AGENCE, SERVEURS, ADMIN, DMZ], vers: INTERNET, ports: [tcp/80, icmp]}
+  - {de: [ADMIN], vers: tout, ports: [tout]}
+  - {de: [INTERNET], vers: SRV-WEB, ports: [tcp/80]}
+
+# tests pour la commande valider
+tests:
+  doit_marcher:
+    - PC-ADMIN ssh R-AGENCE
+    - PC-A1 vers SRV-FICHIERS
+    - PC-A1 vers SRV-WEB port 80
+    - PC-D1 ping 10.0.0.1
+  doit_etre_bloque:
+    - PC-C1 ping PC-D1
+    - SRV-WEB ping PC-D1
+    - PC-A1 ssh R-SIEGE
+    - PC-A1 ssh SW-AGENCE
