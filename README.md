@@ -30,10 +30,8 @@ Les mots de passe ne sont pas dans le dépôt. Il faut copier
 inventory/group_vars/all/vault.example.yml en vault.yml, mettre les vrais
 mots de passe, puis le chiffrer avec ansible-vault.
 
-### À venir
+### Mettre archi et schema 
 
-On complétera au fur et à mesure : plan d'adressage, utilisation de l'outil,
-redéploiement, images utilisées et répartition du travail.
 
 ### Plan d'adressage 
 
