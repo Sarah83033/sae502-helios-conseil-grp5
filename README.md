@@ -34,3 +34,21 @@ mots de passe, puis le chiffrer avec ansible-vault.
 
 On complétera au fur et à mesure : plan d'adressage, utilisation de l'outil,
 redéploiement, images utilisées et répartition du travail.
+
+### Plan d'adressage 
+
+Schéma réseau : voir docs/schema-reseau.jpg
+Les paramètres sont dans inventory/group_vars/all/adressage.yml.
+Routage statique entre les sites (2 sites, un seul lien : simple et facile à valider).
+
+| Zone | VLAN | Réseau | Passerelle | Adresses |
+|---|---|---|---|---|
+| Direction | 10 | 192.168.10.0/24 | 192.168.10.1 | DHCP .100 à .199 |
+| Compta | 20 | 192.168.20.0/24 | 192.168.20.1 | DHCP .100 à .199 |
+| Technique | 30 | 192.168.30.0/24 | 192.168.30.1 | DHCP .100 à .199 |
+| Serveurs | 40 | 192.168.40.0/24 | 192.168.40.1 | SRV-FICHIERS .10 |
+| Admin | 50 | 192.168.50.0/24 | 192.168.50.1 | PC-ADMIN .10, hôte Ansible .100, SW-SIEGE .2 |
+| DMZ | aucun | 192.168.70.0/24 | 192.168.70.1 | SRV-WEB .10 |
+| Agence | 60 | 192.168.60.0/24 | 192.168.60.1 | DHCP .100 à .199, SW-AGENCE .2 |
+| Lien siège-opérateur | aucun | 10.0.0.0/30 | aucune | R-OPERATEUR .1, R-SIEGE .2 |
+| Lien siège-agence | aucun | 10.0.0.4/30 | aucune | R-SIEGE .5, R-AGENCE .6 |
