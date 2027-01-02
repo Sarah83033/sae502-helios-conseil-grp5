@@ -1,0 +1,16 @@
+{# template des switchs (Open vSwitch), un fichier genere par switch #}
+{% set sw = switchs[nom] %}
+# {{ nom }}
+{% for port, p in sw.ports.items() %}
+{% if p.trunk is defined %}
+ovs-vsctl set port {{ port }} trunks={{ p.trunk | join(',') }}
+{% else %}
+ovs-vsctl set port {{ port }} tag={{ p.vlan }}
+{% endif %}
+{% endfor %}
+{# adresse de gestion : on cherche la zone qui a le meme reseau #}
+{% for z in zones.values() if z.reseau.rsplit('.', 1)[0] == sw.gestion.rsplit('.', 1)[0] %}
+ovs-vsctl set port br0 tag={{ z.vlan }}
+{% endfor %}
+ip addr replace {{ sw.gestion }} dev br0
+ip link set br0 up
