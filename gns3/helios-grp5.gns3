@@ -113,6 +113,102 @@
                     }
                 ],
                 "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "949ae6f6-d651-4ace-b3ce-85d543f541ff",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 3,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth3",
+                            "x": 45,
+                            "y": 67
+                        },
+                        "node_id": "1d062022-7909-4ad5-8a3f-0688b2b638a5",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth0",
+                            "x": 19,
+                            "y": -8
+                        },
+                        "node_id": "ff67f159-0f71-4e44-b92e-39550bbb5cba",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "afcdd975-4e12-4c44-99cc-f67a800180de",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 4,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth4",
+                            "x": 67,
+                            "y": 64
+                        },
+                        "node_id": "1d062022-7909-4ad5-8a3f-0688b2b638a5",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth0",
+                            "x": -2,
+                            "y": -5
+                        },
+                        "node_id": "9fc02596-6942-471b-920f-72be5874ac4b",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
+            },
+            {
+                "filters": {},
+                "link_id": "a74aecef-ba57-4046-b37b-67fa7d77a840",
+                "link_style": {},
+                "nodes": [
+                    {
+                        "adapter_number": 5,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth5",
+                            "x": 66,
+                            "y": 50
+                        },
+                        "node_id": "1d062022-7909-4ad5-8a3f-0688b2b638a5",
+                        "port_number": 0
+                    },
+                    {
+                        "adapter_number": 0,
+                        "label": {
+                            "rotation": 0,
+                            "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                            "text": "eth0",
+                            "x": -1,
+                            "y": 8
+                        },
+                        "node_id": "adfcace7-9824-4013-9dba-8ad4c2900855",
+                        "port_number": 0
+                    }
+                ],
+                "suspend": false
             }
         ],
         "nodes": [
@@ -149,7 +245,7 @@
                     "cpus": 1,
                     "create_config_disk": false,
                     "hda_disk_image": "VyOS-hda.qcow2",
-                    "hda_disk_image_md5sum": "1d4589798b8a63a6afa7150492ca3193",
+                    "hda_disk_image_md5sum": "aa43435151c657bf9015d18c1f236af3",
                     "hda_disk_interface": "ide",
                     "hdb_disk_image": "",
                     "hdb_disk_image_md5sum": null,
@@ -182,8 +278,8 @@
                 "symbol": ":/symbols/qemu_guest.svg",
                 "template_id": "07aceed7-2e83-41b7-acc9-85aab4ebbd9b",
                 "width": 65,
-                "x": -32,
-                "y": -29,
+                "x": -257,
+                "y": -104,
                 "z": 1
             },
             {
@@ -213,7 +309,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "b2aa9dd695930c226ebe0ee1251d6f2616e954799e7c7e6efce786e0c79f465c",
+                    "container_id": "657b8eae678bbd1c3e402e5fc24e5e78ea18884d64ce241a8df2d15d8709fa6d",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -226,7 +322,7 @@
                 "template_id": "7cc4560f-66fa-4b85-a8ed-90e62cde5935",
                 "width": 65,
                 "x": -257,
-                "y": 120,
+                "y": 45,
                 "z": 1
             },
             {
@@ -256,7 +352,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "56310f72927f9c82a550ee40feb2617496d1440d8f2f246c083c9773d31f9c64",
+                    "container_id": "919861e80255900dbb2aa3b270246d6cdee6d8478d30b880b8cd5db0d7e061bb",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -268,7 +364,7 @@
                 "symbol": ":/symbols/docker_guest.svg",
                 "template_id": "4ec8dcd6-09ab-4450-9f99-550ace456669",
                 "width": 65,
-                "x": 117,
+                "x": -482,
                 "y": 195,
                 "z": 1
             },
@@ -299,7 +395,7 @@
                     "console_http_path": "/",
                     "console_http_port": 80,
                     "console_resolution": "1024x768",
-                    "container_id": "f70a833cf8b22895b170ce96ea8e05dc2048a12601198518d72ed0fef37eeb69",
+                    "container_id": "a468eca03b6cbeb30996698675aac918b5028620564b8ce93f5ac2ec20d5829c",
                     "environment": null,
                     "extra_hosts": null,
                     "extra_volumes": [],
@@ -311,8 +407,137 @@
                 "symbol": ":/symbols/docker_guest.svg",
                 "template_id": "4ec8dcd6-09ab-4450-9f99-550ace456669",
                 "width": 65,
-                "x": 192,
-                "y": 120,
+                "x": -332,
+                "y": 270,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5003,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "PC-T1",
+                    "x": 10,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "PC-T1",
+                "node_id": "ff67f159-0f71-4e44-b92e-39550bbb5cba",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5004,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "cce39f0fc0b0bdcd7c72b63f014ebf09cb9aaeb776aad232e355ead8453cb5c7",
+                    "environment": null,
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "alpine:latest",
+                    "mac_address": "02:42:67:f1:59:00",
+                    "start_command": null,
+                    "usage": ""
+                },
+                "symbol": ":/symbols/docker_guest.svg",
+                "template_id": "4ec8dcd6-09ab-4450-9f99-550ace456669",
+                "width": 65,
+                "x": -182,
+                "y": 270,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5005,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "SRV-FICHIERS",
+                    "x": -14,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "SRV-FICHIERS",
+                "node_id": "9fc02596-6942-471b-920f-72be5874ac4b",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5008,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "25d8050af4dc8e77141e7a31df37f34dfc325718a76abbbe3d4929acfe55d967",
+                    "environment": null,
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "alpine:latest",
+                    "mac_address": "02:42:c0:25:96:00",
+                    "start_command": null,
+                    "usage": ""
+                },
+                "symbol": ":/symbols/docker_guest.svg",
+                "template_id": "4ec8dcd6-09ab-4450-9f99-550ace456669",
+                "width": 65,
+                "x": -32,
+                "y": 270,
+                "z": 1
+            },
+            {
+                "compute_id": "local",
+                "console": 5009,
+                "console_auto_start": false,
+                "console_type": "telnet",
+                "custom_adapters": [],
+                "first_port_name": null,
+                "height": 59,
+                "label": {
+                    "rotation": 0,
+                    "style": "font-family: TypeWriter;font-size: 10.0;font-weight: bold;fill: #000000;fill-opacity: 1.0;",
+                    "text": "PC-ADMIN",
+                    "x": -5,
+                    "y": -25
+                },
+                "locked": false,
+                "name": "PC-ADMIN",
+                "node_id": "adfcace7-9824-4013-9dba-8ad4c2900855",
+                "node_type": "docker",
+                "port_name_format": "Ethernet{0}",
+                "port_segment_size": 0,
+                "properties": {
+                    "adapters": 1,
+                    "aux": 5014,
+                    "console_http_path": "/",
+                    "console_http_port": 80,
+                    "console_resolution": "1024x768",
+                    "container_id": "6134519b403b56d15b1d2319fff47ffc93615c32d644af471bde9eee6fcc6bb2",
+                    "environment": null,
+                    "extra_hosts": null,
+                    "extra_volumes": [],
+                    "image": "alpine:latest",
+                    "mac_address": "02:42:fc:ac:e7:00",
+                    "start_command": null,
+                    "usage": ""
+                },
+                "symbol": ":/symbols/docker_guest.svg",
+                "template_id": "4ec8dcd6-09ab-4450-9f99-550ace456669",
+                "width": 65,
+                "x": 117,
+                "y": 270,
                 "z": 1
             }
         ]
@@ -320,5 +545,5 @@
     "type": "topology",
     "variables": null,
     "version": "2.2.55",
-    "zoom": 100
+    "zoom": 84
 }
